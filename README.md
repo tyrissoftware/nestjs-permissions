@@ -125,3 +125,5 @@ you can define your own actions and entities. It"s good to use `enum` for them
     verbose mode added
 ## 2.0.2
     fix when role is object, not array
+## 3.0.0
+    move NestJS and Mongoose packages to peer dependencies
