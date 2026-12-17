@@ -12,8 +12,7 @@
     "compile": "node_modules/typescript/bin/tsc",
     "clean": "rimraf ./dist",
     "build": "run-s clean compile",
-    "prepublish": "npm run build",
-    "publish": "npm publish --access public"
+    "prepublish": "npm run build"
   },
   "husky": {
     "hooks": {
