@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
+      # Staged publishing requires npm CLI >= 11.15.0
+      - run: npm install -g npm@latest
       - run: npm i
       - run: npm run build
-      - run: npm publish --access public --tag ${{ github.event.release.prerelease && 'next' || 'latest' }}
+      # Stage the release; a maintainer must approve it on npmjs.com (or via `npm stage approve`) with 2FA
+      - run: npm stage publish --access public --tag ${{ github.event.release.prerelease && 'next' || 'latest' }}
